@@ -116,8 +116,8 @@ legend{font-size:15px;font-weight:600;letter-spacing:.03em;margin-bottom:6px}
     <label>Phone number <small>(we'll text you the venue and time)</small>
       <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required placeholder="(505) 555-0123">
     </label>
-    <label>Email <small>(optional)</small>
-      <input type="email" id="email" name="email" autocomplete="email" maxlength="120">
+    <label>Email <small>(optional): add it to get an RSVP confirmation and event updates by email</small>
+      <input type="email" id="email" name="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
     </label>
 
     <fieldset>
@@ -204,8 +204,8 @@ legend{font-size:15px;font-weight:600;letter-spacing:.03em;margin-bottom:6px}
       const first = name.split(" ")[0];
       if (attending === "Yes") {
         show(data.updated
-          ? `Thanks, ${first}! We updated your RSVP. We'll text you the venue and time.`
-          : `Thank you, ${first}! We can't wait to celebrate with you. We'll text you the venue and time.`, true);
+          ? `Thanks, ${first}! We updated your RSVP. We'll text you the venue and time.${email ? ' A confirmation is on its way to your email.' : ''}`
+          : `Thank you, ${first}! We can't wait to celebrate with you. We'll text you the venue and time.${email ? ' A confirmation is on its way to your email.' : ''}`, true);
       } else {
         show(data.updated
           ? `Thanks, ${first}. We updated your RSVP. You'll be missed!`
